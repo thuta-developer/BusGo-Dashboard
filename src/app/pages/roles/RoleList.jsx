@@ -124,9 +124,6 @@ const RoleList = () => {
                   Permissions
                 </th>
                 <th className="text-left px-5 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Users
-                </th>
-                <th className="text-left px-5 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                   Created
                 </th>
                 <th className="text-right px-5 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
@@ -167,12 +164,6 @@ const RoleList = () => {
                       <span className="inline-flex items-center gap-1.5 text-sm text-foreground">
                         <KeyRound className="w-3.5 h-3.5 text-muted-foreground" />
                         {role.permissions?.length ?? 0} permissions
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <span className="inline-flex items-center gap-1.5 text-sm text-foreground">
-                        <Users className="w-3.5 h-3.5 text-muted-foreground" />
-                        {role.user_count ?? 0} users
                       </span>
                     </td>
                     <td className="px-5 py-3.5 text-sm text-muted-foreground">

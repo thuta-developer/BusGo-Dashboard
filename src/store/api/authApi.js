@@ -7,14 +7,14 @@ export const authApi = createApi({
   endpoints: (builder) => ({
     login: builder.mutation({
       query: (credentials) => ({
-        url: "/auth/login/",
+        url: "/auth/login",
         method: "POST",
         data: credentials,
       }),
     }),
     logout: builder.mutation({
       query: (refreshToken) => ({
-        url: "/auth/logout/",
+        url: "/auth/logout",
         method: "POST",
         data: { refresh: refreshToken },
       }),

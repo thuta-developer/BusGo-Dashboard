@@ -2,6 +2,8 @@ import { createBrowserRouter, Navigate } from "react-router";
 import { AdminLayout } from "./layouts/AdminLayout";
 import Dashboard from "./pages/Dashboard";
 
+import { ProtectedRoute } from "./components/ProtectedRoute";
+
 import UserList from "./pages/users/UserList";
 import UserDetail from "./pages/users/UserDetail";
 import UserEdit from "./pages/users/UserEdit";
@@ -12,11 +14,16 @@ import RoleDetail from "./pages/roles/RoleDetail";
 import RoleEdit from "./pages/roles/RoleEdit";
 import AssignPermissionsToRole from "./pages/roles/AssignPermissionsToRole";
 import AssignRolesToUser from "./pages/roles/AssignRolesToUser";
-
-
 import Login from "./pages/Login";
-
-import { ProtectedRoute } from "./components/ProtectedRoute";
+import BusCompanyList from "./pages/bus-companies/BusCompanyList";
+import BusCompanyDetail from "./pages/bus-companies/BusCompanyDetail";
+import BusCompanyEdit from "./pages/bus-companies/BusCompanyEdit";
+import BusCompanyCreate from "./pages/bus-companies/BusCompanyCreate";
+import BusList from "./pages/buses/BusList";
+import BusCreate from "./pages/buses/BusCreate";
+import BusDetail from "./pages/buses/BusDetail";
+import BusEdit from "./pages/buses/BusEdit";
+import BusSeats from "./pages/buses/BusSeats";
 
 export const router = createBrowserRouter([
   {
@@ -41,6 +48,17 @@ export const router = createBrowserRouter([
           { path: "roles/:id/edit", Component: RoleEdit },
           { path: "roles/:id/permissions", Component: AssignPermissionsToRole },
           { path: "users/:id/roles", Component: AssignRolesToUser },
+
+          { path: "bus-companies", Component: BusCompanyList },
+          { path: "bus-companies/new", Component: BusCompanyCreate },
+          { path: "bus-companies/:id", Component: BusCompanyDetail },
+          { path: "bus-companies/:id/edit", Component: BusCompanyEdit },
+
+          { path: "buses", Component: BusList },
+          { path: "buses/new", Component: BusCreate },
+          { path: "buses/:id", Component: BusDetail },
+          { path: "buses/:id/edit", Component: BusEdit },
+          { path: "buses/:id/seats", Component: BusSeats },
 
         ],
       },
