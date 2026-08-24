@@ -19,7 +19,13 @@ export const authApi = createApi({
         data: { refresh: refreshToken },
       }),
     }),
+    profile: builder.query({
+      query: () => ({
+        url: "/auth/me",
+        method: "GET",
+      }),
+    })
   }),
 });
 
-export const { useLoginMutation, useLogoutMutation } = authApi;
+export const { useLoginMutation, useLogoutMutation, useProfileQuery } = authApi;

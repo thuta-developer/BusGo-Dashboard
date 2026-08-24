@@ -8,16 +8,17 @@ export const busApi = createApi({
 
     endpoints: (builder) => ({
         getBuses: builder.query({
-            query: ({ page = 1, search = "" } = {}) => ({
+            query: ({ page = 1, search = "", is_active = true } = {}) => ({
                 url: "/buses/",
                 params: {
                     page,
                     ...(search ? { search } : {}),
+                    is_active: Boolean(is_active),
                 },
             }),
             serializeQueryArgs: ({ queryArgs }) => {
-                const { page = 1, search = "" } = queryArgs || {};
-                return `${page}-${search}`;
+                const { page = 1, search = "", is_active = true } = queryArgs || {};
+                return `${page}-${search}-${Boolean(is_active)}`;
             },
 
             providesTags: (result) => {

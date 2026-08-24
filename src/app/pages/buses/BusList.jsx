@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import {
   useDeleteBusMutation,
   useGetBusesQuery,
@@ -23,8 +23,9 @@ import { Link } from 'react-router'
 const BusList = () => {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
+  const [is_active, setIsActive] = useState(true)
 
-  const { data, isLoading, isError } = useGetBusesQuery({ page, search })
+  const { data, isLoading, isError } = useGetBusesQuery({ page, search, is_active })
   const [deleteBus] = useDeleteBusMutation()
 
   const buses = data?.items ?? []
@@ -51,6 +52,11 @@ const BusList = () => {
   const handlePageChange = (newPage) => {
     if (newPage < 1 || newPage > totalPages) return
     setPage(newPage)
+  }
+
+  const handleActiveFilterChange = () => {
+    setIsActive((prev) => !prev)
+    setPage(1)
   }
 
   if (isLoading) {
@@ -104,6 +110,24 @@ const BusList = () => {
             className="w-full bg-card border border-border rounded-lg pl-9 pr-4 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
           />
         </div>
+
+        <label className="flex items-center gap-2.5 cursor-pointer select-none">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={is_active}
+            onClick={handleActiveFilterChange}
+            className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${is_active ? "bg-primary" : "bg-border"
+              }`}
+          >
+            <span
+              className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${is_active ? "translate-x-6" : "translate-x-1"
+                }`}
+            />
+          </button>
+          <span className="text-sm font-medium text-foreground">Active Buses Only</span>
+        </label>
+
       </div>
 
       <div className="bg-card border border-border rounded-xl overflow-hidden">
@@ -204,11 +228,10 @@ const BusList = () => {
                     </td>
                     <td className="px-5 py-3.5">
                       <span
-                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${
-                          bus.is_active
-                            ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
-                            : 'bg-red-500/10 text-red-500 border-red-500/20'
-                        }`}
+                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${bus.is_active
+                          ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
+                          : 'bg-red-500/10 text-red-500 border-red-500/20'
+                          }`}
                       >
                         {bus.is_active ? 'Active' : 'Inactive'}
                       </span>
@@ -277,11 +300,10 @@ const BusList = () => {
                   <button
                     key={p}
                     onClick={() => handlePageChange(p)}
-                    className={`w-8 h-8 rounded-md text-sm font-medium transition-colors ${
-                      p === currentPage
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary border border-border'
-                    }`}
+                    className={`w-8 h-8 rounded-md text-sm font-medium transition-colors ${p === currentPage
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary border border-border'
+                      }`}
                   >
                     {p}
                   </button>

@@ -19,6 +19,7 @@ import {
   Mail,
   MapPin,
   LayoutGrid,
+  ListChecks,
 } from 'lucide-react'
 import {
   useGetBusDetailQuery,
@@ -241,6 +242,28 @@ const BusDetail = () => {
           )
         })}
       </div>
+
+      {/* Features */}
+      {bus.features && bus.features.length > 0 && (
+        <div className="bg-card border border-border rounded-xl p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <ListChecks className="w-4 h-4 text-muted-foreground" />
+            <h2 className="text-base font-semibold text-foreground">Bus Features</h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {bus.features.map((feature, index) => (
+              <span
+                key={index}
+                className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-xs font-medium"
+              >
+                <ListChecks className="w-3 h-3" />
+                {feature}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Company Information */}
       {bus.company && (

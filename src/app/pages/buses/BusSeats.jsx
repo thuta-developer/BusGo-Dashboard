@@ -158,28 +158,6 @@ const BusSeats = () => {
             {seats.length > 0 ? seats.length : "—"}
           </div>
         </div>
-        <div className="bg-card border border-border rounded-xl p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <Sparkles className="w-4 h-4 text-muted-foreground" />
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Available Seats
-            </span>
-          </div>
-          <div className="text-2xl font-bold text-emerald-500">{availableCount}</div>
-        </div>
-        <div className="bg-card border border-border rounded-xl p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <Grid className="w-4 h-4 text-muted-foreground" />
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Seats Status
-            </span>
-          </div>
-          <div className="text-sm text-foreground font-medium">
-            {seats.length > 0
-              ? `${bookedCount} booked · ${availableCount} available`
-              : "No seats generated yet"}
-          </div>
-        </div>
       </div>
 
       {/* Generate Seats */}
@@ -203,12 +181,8 @@ const BusSeats = () => {
                 onChange={handleChange}
                 className={inputClasses}
               >
-                <option value="1:1">1 : 1</option>
-                <option value="1:2">1 : 2</option>
                 <option value="2:1">2 : 1</option>
                 <option value="2:2">2 : 2</option>
-                <option value="2:3">2 : 3</option>
-                <option value="3:2">3 : 2</option>
               </select>
             </div>
           </div>
@@ -341,9 +315,8 @@ const SeatLayoutSection = ({ isLoading, isError, seats }) => (
                     <div
                       key={seat.id}
                       title={`${seat.seat_label || seat.seat_number || seat.row}${seat.col ?? ""} — ${seat.status || "N/A"}`}
-                      className={`w-7 h-7 rounded-md flex items-center justify-center text-[10px] font-medium border transition-colors ${
-                        seatStatusClasses(seat.status)
-                      }`}
+                      className={`w-7 h-7 rounded-md flex items-center justify-center text-[10px] font-medium border transition-colors ${seatStatusClasses(seat.status)
+                        }`}
                     >
                       {seat.seat_label ?? seat.seat_number ?? "?"}
                     </div>
@@ -384,13 +357,13 @@ const SeatListTable = ({ isLoading, seats }) => (
                 Seat
               </th>
               <th className="text-left px-5 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                Status
-              </th>
-              <th className="text-left px-5 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 Row
               </th>
               <th className="text-left px-5 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                Floor
+                Column
+              </th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                Position
               </th>
             </tr>
           </thead>
@@ -406,26 +379,13 @@ const SeatListTable = ({ isLoading, seats }) => (
                   </div>
                 </td>
                 <td className="px-5 py-3">
-                  <span
-                    className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${
-                      seat.status === "available"
-                        ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
-                        : seat.status === "booked"
-                        ? "bg-red-500/10 text-red-500 border-red-500/20"
-                        : "bg-primary/10 text-primary border-primary/20"
-                    }`}
-                  >
-                    {seat.status || "N/A"}
-                  </span>
+                  <span className="text-sm text-muted-foreground">{seat.row_number ?? "N/A"}</span>
                 </td>
                 <td className="px-5 py-3">
-                  <span className="text-sm text-muted-foreground">{seat.row ?? "N/A"}</span>
+                  <span className="text-sm text-muted-foreground">{seat.column_number ?? "N/A"}</span>
                 </td>
                 <td className="px-5 py-3">
-                  <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Bed className="w-4 h-4" />
-                    {seat.floor_type === "upper" ? "Upper" : seat.floor_type === "lower" ? "Lower" : "Standard"}
-                  </span>
+                  <span className="text-sm text-muted-foreground">{seat.position ?? "N/A"}</span>
                 </td>
               </tr>
             ))}

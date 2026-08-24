@@ -8,8 +8,9 @@ import { Link } from "react-router";
 const BusCompanyList = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [is_active, setIsActive] = useState(true)
 
-  const { data, isLoading, isError } = useGetBusCompaniesQuery({ page, search });
+  const { data, isLoading, isError } = useGetBusCompaniesQuery({ page, search, is_active });
   const [deleteBusCompany] = useDeleteBusCompanyMutation();
 
   const BusCompanies = data?.items ?? []
@@ -39,6 +40,12 @@ const BusCompanyList = () => {
     if (newPage < 1 || newPage > totalPages) return;
     setPage(newPage);
   };
+
+  const handleActiveFilterChange = () => {
+    setIsActive((prev) => !prev)
+    setPage(1)
+  }
+
 
   if (isLoading) {
     return (
@@ -91,6 +98,23 @@ const BusCompanyList = () => {
             className="w-full bg-card border border-border rounded-lg pl-9 pr-4 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
           />
         </div>
+
+        <label className="flex items-center gap-2.5 cursor-pointer select-none">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={is_active}
+            onClick={handleActiveFilterChange}
+            className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${is_active ? "bg-primary" : "bg-border"
+              }`}
+          >
+            <span
+              className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${is_active ? "translate-x-6" : "translate-x-1"
+                }`}
+            />
+          </button>
+          <span className="text-sm font-medium text-foreground">Active Bus Companies Only</span>
+        </label>
       </div>
 
       <div className="bg-card border border-border rounded-xl overflow-hidden">

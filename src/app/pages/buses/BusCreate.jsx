@@ -10,6 +10,8 @@ import {
   Armchair,
   Hash,
   Cog,
+  ListChecks,
+  Image as ImageIcon,
 } from 'lucide-react'
 import { useCreateBusMutation } from '../../../store/api/BusApi'
 import { useGetBusCompaniesQuery } from '../../../store/api/BusCompanyApi'
@@ -29,6 +31,7 @@ const BusCreate = () => {
     total_seats: "",
     bus_type: "VIP",
     bus_image_url: "",
+    features: "",
     is_active: true,
   })
 
@@ -61,6 +64,14 @@ const BusCreate = () => {
     }
 
     try {
+      let features = null
+      if (formData.features.trim()) {
+        features = formData.features
+          .split(",")
+          .map((f) => f.trim())
+          .filter((f) => f.length > 0)
+      }
+
       const payload = {
         company_id: formData.company_id,
         name: formData.name.trim(),
@@ -68,6 +79,7 @@ const BusCreate = () => {
         total_seats: Number(formData.total_seats),
         bus_type: formData.bus_type,
         bus_image_url: formData.bus_image_url.trim(),
+        features,
         is_active: formData.is_active,
       }
       await createBus(payload).unwrap()
@@ -205,6 +217,43 @@ const BusCreate = () => {
                 </select>
               </div>
             </div>
+          </div>
+
+          <div>
+            <label className={labelClasses}>
+              Bus Image URL
+            </label>
+            <div className="relative">
+              <ImageIcon className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="url"
+                name="bus_image_url"
+                value={formData.bus_image_url}
+                onChange={handleChange}
+                placeholder="Enter bus image URL (e.g. https://...)"
+                className={inputClasses}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className={labelClasses}>
+              Features
+            </label>
+            <div className="relative">
+              <ListChecks className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                name="features"
+                value={formData.features}
+                onChange={handleChange}
+                placeholder="Enter features separated by commas (e.g. Wifi, Water, USB Charger)"
+                className={inputClasses}
+              />
+            </div>
+            <p className="text-xs text-muted-foreground mt-1.5">
+              Enter features separated by commas. Example: Wifi, Water, USB Charger
+            </p>
           </div>
         </div>
 

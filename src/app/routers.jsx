@@ -25,6 +25,18 @@ import BusDetail from "./pages/buses/BusDetail";
 import BusEdit from "./pages/buses/BusEdit";
 import BusSeats from "./pages/buses/BusSeats";
 
+import RouteList from "./pages/routes/RouteList";
+import RouteCreate from "./pages/routes/RouteCreate";
+import RouteDetail from "./pages/routes/RouteDetail";
+import RouteEdit from "./pages/routes/RouteEdit";
+
+import TripList from "./pages/trips/TripList";
+import TripCreate from "./pages/trips/TripCreate";
+import TripDetail from "./pages/trips/TripDetail";
+import TripEdit from "./pages/trips/TripEdit";
+import TripSeat from "./pages/trips/TripSeat";
+
+
 export const router = createBrowserRouter([
   {
     path: "/login",
@@ -59,6 +71,18 @@ export const router = createBrowserRouter([
           { path: "buses/:id", Component: BusDetail },
           { path: "buses/:id/edit", Component: BusEdit },
           { path: "buses/:id/seats", Component: BusSeats },
+
+
+          { path: "routes", Component: RouteList },
+          { path: "routes/new", Component: RouteCreate },
+          { path: "routes/:id", Component: RouteDetail },
+          { path: "routes/:id/edit", Component: RouteEdit },
+
+          { path: "trips", Component: TripList },
+          { path: "trips/new", Component: TripCreate },
+          { path: "trips/:id", Component: TripDetail },
+          { path: "trips/:id/edit", Component: TripEdit },
+          {path: "trips/:id/seats", Component: TripSeat},
 
         ],
       },

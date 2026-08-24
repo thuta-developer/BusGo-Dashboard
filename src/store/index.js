@@ -5,6 +5,8 @@ import { userApi } from "./api/userApi";
 import { roleandPermissionApi } from "./api/roleandPermissionApi";
 import { busCompanyApi } from "./api/BusCompanyApi";
 import { busApi } from "./api/BusApi";
+import { routeApi } from "./api/RouteApi";
+import { tripApi } from "./api/TripApi";
 
 
 export const store = configureStore({
@@ -14,7 +16,10 @@ export const store = configureStore({
     [userApi.reducerPath]: userApi.reducer,
     [roleandPermissionApi.reducerPath]: roleandPermissionApi.reducer,
     [busCompanyApi.reducerPath]: busCompanyApi.reducer,
-    [busApi.reducerPath]: busApi.reducer
+    [busApi.reducerPath]: busApi.reducer,
+    [routeApi.reducerPath]: routeApi.reducer,
+    [tripApi.reducerPath]: tripApi.reducer
+
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
@@ -22,5 +27,7 @@ export const store = configureStore({
       .concat(userApi.middleware)
       .concat(roleandPermissionApi.middleware)
       .concat(busCompanyApi.middleware)
-      .concat(busApi.middleware),
+      .concat(busApi.middleware)
+      .concat(routeApi.middleware)
+      .concat(tripApi.middleware),
 });
